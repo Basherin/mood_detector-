@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Neurolens — Pink Theme (Stress & Cognitive Load Tracker)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Neurolens — Pink Theme</h1>
+    <p class="sub">Realtime stress & cognitive load tracker — desktop only (local camera processing)</p>
+  </header>
+
+  <main>
+    <section id="left">
+      <div id="videoCanvas">
+        <video id="video" autoplay playsinline style="display:none;"></video>
+        <canvas id="overlay" width="640" height="480"></canvas>
+      </div>
+    </section>
+
+    <aside id="right">
+      <div class="panel">
+        <div class="row"><strong>Calibration:</strong> <span id="calStatus">Not started</span></div>
+        <button id="startCal" class="btn">Start Baseline (30s)</button>
+        <hr/>
+        <div class="metric">Stress: <span id="stressVal">0</span>%</div>
+        <div class="metric">Cognitive Load: <span id="loadVal">0</span>%</div>
+        <div class="metric small">Blink rate (bpm): <span id="blinkRate">0</span></div>
+        <div class="metric small">PERCLOS: <span id="perclos">0</span></div>
+        <div class="metric small">Smoothed EAR: <span id="earVal">0</span></div>
+        <hr/>
+        <div class="log" id="log">Status: Ready.</div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <small>Privacy: All processing is local in your browser. Not for medical use.</small>
+  </footer>
+
+  <!-- MediaPipe FaceMesh (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
